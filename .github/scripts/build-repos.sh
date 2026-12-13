@@ -95,11 +95,26 @@ cat >"${SITE}/index.html" <<EOF
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpacePenguin packages</title>
+<meta name="color-scheme" content="light dark">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1d2433; }
-  pre { background: #f1f4f9; padding: .8rem 1rem; border-radius: 8px; overflow-x: auto; }
-  @media (prefers-color-scheme: dark) { body { background: #10141c; color: #e6e9ef; } pre { background: #1b2230; } }
+  /* The same colours and type as SpacePenguin's own pages and website. */
+  :root { --bg: #f6f7f9; --surface: #ffffff; --text: #1b1e25; --muted: #5f6675; --line: #e1e4ea; --accent: #2f5fe0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121317; --surface: #1b1d23; --text: #e9ebf1; --muted: #9aa1b1; --line: #2a2d35; --accent: #82a0ff; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 8px; }
+  h2 { font-size: 16px; font-weight: 600; margin: 32px 0 8px; }
+  p { color: var(--muted); }
+  a { color: var(--accent); }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+  code { overflow-wrap: anywhere; }
+  pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px;
+        overflow-x: auto; color: var(--text); }
 </style>
+<main>
 <h1>SpacePenguin packages</h1>
 <p>Version ${VERSION}. Signed with the key
 <code>${KEY}</code>, also in
@@ -113,5 +128,6 @@ sudo apt update &amp;&amp; sudo apt install spacepenguin</pre>
 <pre>sudo curl -fsSLo /etc/yum.repos.d/spacepenguin.repo ${BASE_URL}/rpm/spacepenguin.repo
 sudo dnf install spacepenguin</pre>
 <p>Updates arrive with the system's own updates.</p>
+</main>
 EOF
 find "${SITE}" -type f | sort
